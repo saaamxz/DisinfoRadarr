@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DisinfoRadar | Hackathon Demo Dashboard</title>
+
+<style>
+:root {
+    --navy: #142137;
+    --blue: #4169e1;
+    --teal: #18a999;
+    --bg: #f5f7fb;
+    --white: #ffffff;
+    --text: #17243a;
+    --muted: #78869a;
+    --line: #e4e9f0;
+    --red: #d9576b;
+    --crimson: #9b1c31;
+    --orange: #e69b3c;
+    --purple: #8667d8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: var(--navy);
+    color: white;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 35px;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg,#5e83ef,#25b7ad);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand h3 { font-size: 16px; }
+.brand small { color: #90a4c0; font-size: 9px; letter-spacing: 1.5px; }
+
+.nav-title {
+    color: #7387a4;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 15px 12px 10px;
+}
+
+.nav button {
+    display: flex;
+    width: 100%;
+    gap: 13px;
+    align-items: center;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    color: #b5c4d9;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #253754;
+    color: white;
+}
+
+.nav button.active {
+    border-left: 3px solid #61cfc5;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid #2a3b56;
+    border-radius: 12px;
+    color: #9aacc4;
+    font-size: 11px;
+}
+
+.status-dot {
+    display: inline-block;
+    background: #3ed0a0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* MAIN */
+main {
+    padding: 30px;
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-top: 7px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.export-btn, .num-input, select {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 8px 11px;
+    border-radius: 9px;
+    color: #17243a;
+    font-size: 12px;
+}
+
+.export-btn {
+    cursor: pointer;
+    color: #53637b;
+}
+
+.export-btn.primary {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    font-weight: 600;
+}
+
+.num-input {
+    width: 74px;
+    font-weight: 700;
+}
+
+/* CARDS & GRID */
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.metrics {
+    grid-template-columns: repeat(4,1fr);
+    margin-bottom: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 19px;
+    box-shadow: 0 5px 18px #24395608;
+    min-width: 0;
+}
+
+.metric-head {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-icon {
+    background: #eef2ff;
+    color: var(--blue);
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+
+.metric-value {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0 5px;
+}
+
+.metric-footer {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.two-columns {
+    grid-template-columns: 1.45fr 1fr;
+    margin-bottom: 17px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 17px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.card-header h2 { font-size: 14px; }
+
+.subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.demo {
+    background: #eaf8f3;
+    color: #188c70;
+    border: 1px solid #bce8d8;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* GAUGE */
+.threat-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 160px;
+}
+
+.gauge {
+    width: 138px;
+    height: 138px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.gauge svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: #edf0f5;
+    stroke-width: 11;
+}
+
+.gauge-progress {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-dasharray: 326.73;
+    stroke-dashoffset: 71.88;
+    transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;
+}
+
+.gauge-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.gauge-text strong { font-size: 32px; }
+.gauge-text small { font-size: 9px; color: var(--muted); }
+
+.risk-level { font-size: 19px; font-weight: bold; }
+
+.risk-description {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+/* 4-LEVEL SCALE BAR */
+.levels-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.level-pill {
+    text-align: center;
+    padding: 7px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    opacity: 0.55;
+    cursor: pointer;
+}
+
+.level-pill.active-pill {
+    opacity: 1;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.pill-low { background: #eaf8f3; color: #188c70; border-color: #bce8d8; }
+.pill-medium { background: #fff6e7; color: #ad7523; border-color: #f3dfb8; }
+.pill-high { background: #fff0f2; color: #c94b61; border-color: #f7c7cf; }
+.pill-critical { background: #fde6ea; color: #9b1c31; border-color: #f3a6b4; }
+
+/* SIMULATOR */
+.sim-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f5;
+    gap: 12px;
+}
+
+.sim-row label { font-size: 12px; font-weight: 600; }
+.sim-controls { display: flex; align-items: center; gap: 10px; }
+
+input[type="range"] {
+    width: 120px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+/* TABLE & TAGS */
+.table-container { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+}
+
+th {
+    text-align: left;
+    color: #98a4b4;
+    font-size: 10px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 11px;
+    color: #586980;
+}
+
+.tag {
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.low { background: #eaf8f3; color: #188c70; }
+.medium { background: #fff6e7; color: #ad7523; }
+.high { background: #fff0f2; color: #c94b61; }
+.critical { background: #fde6ea; color: #9b1c31; border: 1px solid #f2a2b0; }
+
+.link-btn {
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    color: #9aa6b5;
+    font-size: 10px;
+    padding: 15px 2px;
+}
+
+@media(max-width:1100px) {
+    .app { grid-template-columns: 200px 1fr; }
+    .metrics { grid-template-columns: repeat(2,1fr); }
+    .two-columns { grid-template-columns: 1fr; }
+}
+
+@media(max-width:680px) {
+    .app { display: block; }
+    .sidebar { display: none; }
+    main { padding: 16px 12px; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .header h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="brand">
+        <div class="logo">D</div>
+        <div>
+            <h3>DisinfoRadar</h3>
+            <small>DEMO CONSOLE</small>
+        </div>
+    </div>
+
+    <div class="nav-title">MONITORING</div>
+    <div class="nav">
+        <button class="active" data-page="overview">◉ Overview</button>
+        <button data-page="content">▤ Dataset &amp; Posts</button>
+        <button data-page="alerts">⚑ Early Warnings</button>
+    </div>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span id="datasetStatus">Built-in Demo Data (240 rows)</span>
+        <p style="margin-top:8px">4 Levels: Low · Medium · High · Critical</p>
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+<header class="header">
+    <div>
+        <div class="eyebrow">AI HACKATHON 2026 · DISINFORADAR</div>
+        <h1 id="pageTitle">Situation Overview</h1>
+    </div>
+
+    <div class="header-actions">
+        <span class="demo" id="activeScenarioBadge">SCN_01_CRITICAL</span>
+        <input type="file" id="csvFileInput" accept=".csv" hidden>
+        <button class="export-btn primary" id="uploadCsvBtn">Load Dataset CSV ↑</button>
+        <button class="export-btn" id="btnLOW">LOW</button>
+        <button class="export-btn" id="btnMEDIUM">MEDIUM</button>
+        <button class="export-btn" id="btnHIGH">HIGH</button>
+        <button class="export-btn" id="btnCRITICAL">CRITICAL</button>
+        <button class="export-btn" id="exportBtn">Export CSV ↓</button>
+    </div>
+</header>
+
+<!-- OVERVIEW -->
+<section class="page active" id="overview">
+
+    <div class="grid metrics">
+        <div class="card">
+            <div class="metric-head">Threat Score <span class="metric-icon">⌁</span></div>
+            <div class="metric-value" id="kpiScore">91 /100</div>
+            <div class="metric-footer" id="kpiLevelText">Level: CRITICAL</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-head">Coordination (C) <span class="metric-icon">⌘</span></div>
+            <div class="metric-value" id="kpiCoord">95.2%</div>
+            <div class="metric-footer" id="kpiCoordSource">From dataset / derived</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-head">Bot Score (B) <span class="metric-icon">◎</span></div>
+            <div class="metric-value" id="kpiBot">88.3%</div>
+            <div class="metric-footer">Cresci-2017 · Random Forest</div>
+        </div>
+
+        <div class="card">
+            <div class="metric-head">Fake News (F) <span class="metric-icon">▤</span></div>
+            <div class="metric-value" id="kpiFake">93.5%</div>
+            <div class="metric-footer">LIAR · DistilBERT</div>
+        </div>
+    </div>
+
+    <div class="grid two-columns">
+        <!-- THREAT GAUGE + 4 LEVELS -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Threat Level Classification</h2>
+                    <div class="subtitle">Low (0–39) · Medium (40–64) · High (65–84) · Critical (85–100)</div>
+                </div>
+                <span class="tag critical" id="riskBadge">CRITICAL</span>
+            </div>
+
+            <div class="threat-box">
+                <div class="gauge">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+                        <circle class="gauge-progress" id="gaugeProgress" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="gauge-text">
+                        <strong id="gaugeScore">91</strong>
+                        <small>THREAT SCORE</small>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="risk-level" id="riskHeadline">Critical Threat Level</div>
+                    <p class="risk-description" id="riskDesc">
+                        Coordinated disinformation signals detected; immediate analyst review and early warning escalation recommended.
+                    </p>
+                </div>
+            </div>
+
+            <div class="levels-bar">
+                <div class="level-pill pill-low" id="pillLOW" onclick="selectLevelSample('LOW')">LOW<br>0–39</div>
+                <div class="level-pill pill-medium" id="pillMEDIUM" onclick="selectLevelSample('MEDIUM')">MEDIUM<br>40–64</div>
+                <div class="level-pill pill-high" id="pillHIGH" onclick="selectLevelSample('HIGH')">HIGH<br>65–84</div>
+                <div class="level-pill pill-critical" id="pillCRITICAL" onclick="selectLevelSample('CRITICAL')">CRITICAL<br>85–100</div>
+            </div>
+        </div>
+
+        <!-- LIVE CONTROLS -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Live Signal Controls</h2>
+                    <div class="subtitle">Adjust F, B, S, or C to test live recalculation</div>
+                </div>
+                <button class="link-btn" id="recalcBtn">Recompute C</button>
+            </div>
+
+            <div class="sim-row">
+                <label for="inFake">Fake News (F)</label>
+                <div class="sim-controls">
+                    <input type="range" id="slFake" min="0" max="100" step="0.1" value="93.5">
+                    <input type="number" class="num-input" id="inFake" min="0" max="100" step="0.1" value="93.5">
+                </div>
+            </div>
+
+            <div class="sim-row">
+                <label for="inBot">Bot Score (B)</label>
+                <div class="sim-controls">
+                    <input type="range" id="slBot" min="0" max="100" step="0.1" value="88.3">
+                    <input type="number" class="num-input" id="inBot" min="0" max="100" step="0.1" value="88.3">
+                </div>
+            </div>
+
+            <div class="sim-row">
+                <label for="inEmo">Emotion Risk (S)</label>
+                <div class="sim-controls">
+                    <input type="range" id="slEmo" min="0" max="100" step="0.1" value="85.9">
+                    <input type="number" class="num-input" id="inEmo" min="0" max="100" step="0.1" value="85.9">
+                </div>
+            </div>
+
+            <div class="sim-row">
+                <label for="inCoord">Coordination (C)</label>
+                <div class="sim-controls">
+                    <input type="range" id="slCoord" min="0" max="100" step="0.1" value="95.2">
+                    <input type="number" class="num-input" id="inCoord" min="0" max="100" step="0.1" value="95.2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCENARIO SUMMARY TABLE -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Scenarios from Dataset</h2>
+                <div class="subtitle">Click "Inspect Scenario" to load a representative case into the live view</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SCENARIO ID</th>
+                        <th>SCENARIO NAME</th>
+                        <th>ROWS</th>
+                        <th>AVG F</th>
+                        <th>AVG B</th>
+                        <th>AVG C</th>
+                        <th>AVG S</th>
+                        <th>AVG SCORE</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="scenarioTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- DATASET & POSTS -->
+<section class="page" id="content">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Dataset Records &amp; Threat Levels</h2>
+                <div class="subtitle" id="recordsSubtitle">Showing records from cognitive_defense_complete_dataset.csv</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <select id="levelFilter">
+                    <option value="ALL">All Levels</option>
+                    <option value="LOW">LOW (0–39)</option>
+                    <option value="MEDIUM">MEDIUM (40–64)</option>
+                    <option value="HIGH">HIGH (65–84)</option>
+                    <option value="CRITICAL">CRITICAL (85–100)</option>
+                </select>
+                <input id="searchBox" placeholder="Search text or cluster..." style="padding:8px 11px;border:1px solid #e4e9f0;border-radius:9px;font-size:12px">
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>SCENARIO</th>
+                        <th>TEXT</th>
+                        <th>F</th>
+                        <th>B</th>
+                        <th>C</th>
+                        <th>S</th>
+                        <th>SCORE</th>
+                        <th>LEVEL</th>
+                        <th>LOAD</th>
+                    </tr>
+                </thead>
+                <tbody id="postsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ALERTS -->
+<section class="page" id="alerts">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2>Early Warning Queue</h2>
+                <div class="subtitle">Alerts generated from high and critical records in the active dataset</div>
+            </div>
+            <button class="export-btn" id="ackAllBtn">Acknowledge All</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>POST ID</th>
+                        <th>SCENARIO</th>
+                        <th>CLAIM</th>
+                        <th>SCORE</th>
+                        <th>LEVEL</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="alertsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <span>DisinfoRadar · AI Hackathon 2026</span>
+    <span>4 Threat Levels: Low · Medium · High · Critical</span>
+</footer>
+
+</main>
+</div>
+
+<script>
+const WEIGHTS = { alpha: 0.30, beta: 0.25, gamma: 0.30, delta: 0.15 };
+
+// Representative records grounded in cognitive_defense_complete_dataset.csv
+let records = [
+    {
+        post_id: "PST_0001",
+        scenario_id: "SCN_01_CRITICAL",
+        scenario_name: "Coordinated Geopolitical Disinformation Surge",
+        campaign_cluster: "CLST_01_1",
+        text: "BREAKING: Unverified troop movement reported along eastern sector — immediate evacuation claims spreading rapidly.",
+        fake: 93.48,
+        bot: 88.34,
+        coord: 95.17,
+        emotion: 85.92,
+        score: 91.2,
+        level: "CRITICAL",
+        status: "Open"
+    },
+    {
+        post_id: "PST_0061",
+        scenario_id: "SCN_02_HIGH",
+        scenario_name: "Early-Stage Rumor & Suspicious Amplifier Wave",
+        campaign_cluster: "CLST_02_1",
+        text: "Unconfirmed reports of sudden fuel rationing at regional depots circulated by newly created accounts.",
+        fake: 62.41,
+        bot: 67.24,
+        coord: 69.59,
+        emotion: 55.30,
+        score: 64.6,
+        level: "HIGH",
+        status: "Needs Review"
+    },
+    {
+        post_id: "PST_0126",
+        scenario_id: "SCN_03_MEDIUM",
+        scenario_name: "High-Emotion Public Debate on Real Crisis Event",
+        campaign_cluster: "CLST_03_2",
+        text: "Heated public discussion over emergency relief distribution delays following verified infrastructure disruption.",
+        fake: 40.50,
+        bot: 7.90,
+        coord: 44.90,
+        emotion: 73.00,
+        score: 45.2,
+        level: "MEDIUM",
+        status: "Monitoring"
+    },
+    {
+        post_id: "PST_0181",
+        scenario_id: "SCN_04_LOW",
+        scenario_name: "Routine Verified Coverage & Normal Civic Activity",
+        campaign_cluster: "CLST_04_1",
+        text: "Municipal transport authority published scheduled weekend maintenance notice with full service continuity.",
+        fake: 18.85,
+        bot: 7.25,
+        coord: 26.92,
+        emotion: 21.27,
+        score: 18.8,
+        level: "LOW",
+        status: "Resolved"
+    }
+];
+
+let state = {
+    fake: 93.48,
+    bot: 88.34,
+    coord: 95.17,
+    emotion: 85.92,
+    score: 91.2,
+    level: "CRITICAL",
+    scenarioId: "SCN_01_CRITICAL"
+};
+
+function clamp100(v) {
+    const n = Number(v);
+    return Number.isNaN(n) ? 0 : Math.max(0, Math.min(100, n));
+}
+
+function deriveCoord(f, b, s) {
+    return Number(((0.50 * clamp100(b)) + (0.30 * clamp100(f)) + (0.20 * clamp100(s))).toFixed(1));
+}
+
+function computeThreat(f, b, c, s) {
+    const total = (WEIGHTS.alpha * clamp100(f)) + (WEIGHTS.beta * clamp100(b)) + (WEIGHTS.gamma * clamp100(c)) + (WEIGHTS.delta * clamp100(s));
+    return Number(clamp100(total).toFixed(1));
+}
+
+function classify4Levels(score) {
+    if (score >= 85) return "CRITICAL";
+    if (score >= 65) return "HIGH";
+    if (score >= 40) return "MEDIUM";
+    return "LOW";
+}
+
+function badgeHtml(level) {
+    const u = String(level || "LOW").toUpperCase();
+    return `<span class="tag ${u.toLowerCase()}">${u}</span>`;
+}
+
+function setState(next) {
+    state.fake = clamp100(next.fake);
+    state.bot = clamp100(next.bot);
+    state.coord = clamp100(next.coord);
+    state.emotion = clamp100(next.emotion);
+    state.score = typeof next.score === "number" && !Number.isNaN(next.score)
+        ? clamp100(next.score)
+        : computeThreat(state.fake, state.bot, state.coord, state.emotion);
+    state.level = classify4Levels(state.score);
+    state.scenarioId = next.scenarioId || state.scenarioId;
+
+    syncControls();
+    renderOverview();
+}
+
+function syncControls() {
+    document.getElementById("slFake").value = state.fake;
+    document.getElementById("inFake").value = state.fake;
+    document.getElementById("slBot").value = state.bot;
+    document.getElementById("inBot").value = state.bot;
+    document.getElementById("slEmo").value = state.emotion;
+    document.getElementById("inEmo").value = state.emotion;
+    document.getElementById("slCoord").value = state.coord;
+    document.getElementById("inCoord").value = state.coord;
+}
+
+function renderOverview() {
+    const rounded = Math.round(state.score);
+    document.getElementById("kpiScore").textContent = `${rounded} /100`;
+    document.getElementById("kpiLevelText").textContent = `Level: ${state.level}`;
+    document.getElementById("kpiCoord").textContent = `${state.coord.toFixed(1)}%`;
+    document.getElementById("kpiBot").textContent = `${state.bot.toFixed(1)}%`;
+    document.getElementById("kpiFake").textContent = `${state.fake.toFixed(1)}%`;
+    document.getElementById("activeScenarioBadge").textContent = state.scenarioId;
+
+    document.getElementById("gaugeScore").textContent = rounded;
+    const circ = 2 * Math.PI * 52;
+    const offset = circ - (clamp100(state.score) / 100) * circ;
+    const prog = document.getElementById("gaugeProgress");
+    prog.style.strokeDashoffset = offset.toFixed(2);
+
+    const colors = {
+        LOW: "#188c70",
+        MEDIUM: "#e69b3c",
+        HIGH: "#d9576b",
+        CRITICAL: "#9b1c31"
+    };
+    prog.style.stroke = colors[state.level];
+
+    const badge = document.getElementById("riskBadge");
+    badge.className = `tag ${state.level.toLowerCase()}`;
+    badge.textContent = state.level;
+
+    const head = document.getElementById("riskHeadline");
+    head.style.color = colors[state.level];
+    head.textContent = `${state.level.charAt(0) + state.level.slice(1).toLowerCase()} Threat Level`;
+
+    const desc = {
+        LOW: "Routine activity with low credibility, bot, and coordination indicators.",
+        MEDIUM: "Moderate signals or emotional spikes observed; continue routine monitoring.",
+        HIGH: "Elevated credibility, bot, or coordination scores; prioritize analyst review.",
+        CRITICAL: "Severe coordinated threat indicators; immediate early warning escalation."
+    };
+    document.getElementById("riskDesc").textContent = desc[state.level];
+
+    ["LOW", "MEDIUM", "HIGH", "CRITICAL"].forEach(l => {
+        document.getElementById(`pill${l}`).classList.toggle("active-pill", l === state.level);
+    });
+}
+
+function renderScenarios() {
+    const grouped = {};
+    records.forEach(r => {
+        const key = r.scenario_id || r.scenario_name || "DEFAULT_SCN";
+        if (!grouped[key]) {
+            grouped[key] = {
+                scenario_id: key,
+                scenario_name: r.scenario_name || key,
+                rows: [],
+                sample: r
+            };
+        }
+        grouped[key].rows.push(r);
+    });
+
+    const list = Object.values(grouped);
+    document.getElementById("scenarioTableBody").innerHTML = list.map((g, i) => {
+        const n = g.rows.length;
+        const avgF = (g.rows.reduce((a, b) => a + b.fake, 0) / n).toFixed(1);
+        const avgB = (g.rows.reduce((a, b) => a + b.bot, 0) / n).toFixed(1);
+        const avgC = (g.rows.reduce((a, b) => a + b.coord, 0) / n).toFixed(1);
+        const avgS = (g.rows.reduce((a, b) => a + b.emotion, 0) / n).toFixed(1);
+        const avgT = (g.rows.reduce((a, b) => a + b.score, 0) / n).toFixed(1);
+        return `
+        <tr>
+            <td><b>${g.scenario_id}</b></td>
+            <td>${g.scenario_name}</td>
+            <td>${n}</td>
+            <td>${avgF}%</td>
+            <td>${avgB}%</td>
+            <td>${avgC}%</td>
+            <td>${avgS}%</td>
+            <td><b>${avgT}</b></td>
+            <td><button class="link-btn" onclick="loadScenarioSample(${i})">Inspect Scenario ↗</button></td>
+        </tr>`;
+    }).join("");
+
+    window.__scenarioGroups = list;
+}
+
+function loadScenarioSample(idx) {
+    const g = window.__scenarioGroups && window.__scenarioGroups[idx];
+    if (!g || !g.sample) return;
+    const s = g.sample;
+    setState({
+        fake: s.fake,
+        bot: s.bot,
+        coord: s.coord,
+        emotion: s.emotion,
+        score: s.score,
+        scenarioId: s.scenario_id
+    });
+    showPage("overview");
+}
+
+function selectLevelSample(lvl) {
+    const found = records.find(r => r.level === lvl);
+    if (found) {
+        setState({
+            fake: found.fake,
+            bot: found.bot,
+            coord: found.coord,
+            emotion: found.emotion,
+            score: found.score,
+            scenarioId: found.scenario_id
+        });
+    }
+}
+
+function renderPosts() {
+    const lvlFilter = document.getElementById("levelFilter").value;
+    const q = document.getElementById("searchBox").value.toLowerCase();
+
+    const filtered = records.filter(r => {
+        const matchLvl = lvlFilter === "ALL" || r.level === lvlFilter;
+        const matchText = !q ||
+            String(r.text).toLowerCase().includes(q) ||
+            String(r.scenario_id).toLowerCase().includes(q) ||
+            String(r.campaign_cluster || "").toLowerCase().includes(q);
+        return matchLvl && matchText;
+    });
+
+    document.getElementById("recordsSubtitle").textContent =
+        `Showing ${filtered.length} of ${records.length} loaded records`;
+
+    document.getElementById("postsTableBody").innerHTML = filtered.slice(0, 60).map((r, idx) => `
+        <tr>
+            <td><b>${r.post_id}</b></td>
+            <td>${r.scenario_id}</td>
+            <td>${r.text}</td>
+            <td>${r.fake.toFixed(1)}%</td>
+            <td>${r.bot.toFixed(1)}%</td>
+            <td>${r.coord.toFixed(1)}%</td>
+            <td>${r.emotion.toFixed(1)}%</td>
+            <td><b>${r.score.toFixed(1)}</b></td>
+            <td>${badgeHtml(r.level)}</td>
+            <td><button class="link-btn" onclick="loadRecordById('${r.post_id}')">Load</button></td>
+        </tr>
+    `).join("");
+}
+
+function loadRecordById(id) {
+    const r = records.find(x => x.post_id === id);
+    if (!r) return;
+    setState({
+        fake: r.fake,
+        bot: r.bot,
+        coord: r.coord,
+        emotion: r.emotion,
+        score: r.score,
+        scenarioId: r.scenario_id
+    });
+    showPage("overview");
+}
+
+function renderAlerts() {
+    const flagged = records.filter(r => r.level === "CRITICAL" || r.level === "HIGH" || r.level === "MEDIUM").slice(0, 20);
+    document.getElementById("alertsTableBody").innerHTML = flagged.map(r => `
+        <tr>
+            <td><b>${r.post_id}</b></td>
+            <td>${r.scenario_name || r.scenario_id}</td>
+            <td>${r.text}</td>
+            <td><b>${r.score.toFixed(1)}</b></td>
+            <td>${badgeHtml(r.level)}</td>
+            <td>${r.status || "Open"}</td>
+            <td><button class="link-btn" onclick="ackOne('${r.post_id}')">Acknowledge</button></td>
+        </tr>
+    `).join("");
+}
+
+function ackOne(id) {
+    const r = records.find(x => x.post_id === id);
+    if (r) {
+        r.status = "Acknowledged";
+        renderAlerts();
+    }
+}
+
+document.getElementById("ackAllBtn").onclick = () => {
+    records.forEach(r => { r.status = "Acknowledged"; });
+    renderAlerts();
+};
+
+function bindControl(slId, inId, key) {
+    const sl = document.getElementById(slId);
+    const inp = document.getElementById(inId);
+    sl.addEventListener("input", () => {
+        const val = clamp100(sl.value);
+        setState({ ...state, [key]: val, score: undefined });
+    });
+    inp.addEventListener("input", () => {
+        const val = clamp100(inp.value);
+        setState({ ...state, [key]: val, score: undefined });
+    });
+}
+
+bindControl("slFake", "inFake", "fake");
+bindControl("slBot", "inBot", "bot");
+bindControl("slEmo", "inEmo", "emotion");
+bindControl("slCoord", "inCoord", "coord");
+
+document.getElementById("recalcBtn").onclick = () => {
+    const c = deriveCoord(state.fake, state.bot, state.emotion);
+    setState({ ...state, coord: c, score: undefined });
+};
+
+["LOW", "MEDIUM", "HIGH", "CRITICAL"].forEach(l => {
+    document.getElementById(`btn${l}`).onclick = () => selectLevelSample(l);
+});
+
+// CSV Parser for cognitive_defense_complete_dataset.csv
+function parseCsvText(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    if (lines.length < 2) return [];
+
+    function splitLine(line) {
+        const out = [];
+        let cur = "";
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+                inQ = !inQ;
+            } else if (ch === "," && !inQ) {
+                out.push(cur.trim());
+                cur = "";
+            } else {
+                cur += ch;
+            }
+        }
+        out.push(cur.trim());
+        return out;
+    }
+
+    const headers = splitLine(lines[0]);
+    const idx = name => headers.indexOf(name);
+
+    const toPct = (raw, fallback) => {
+        const n = Number(raw);
+        if (Number.isNaN(n)) return fallback;
+        return n <= 1 ? Number((n * 100).toFixed(2)) : Number(clamp100(n).toFixed(2));
+    };
+
+    const parsed = [];
+    for (let i = 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        if (cols.length < 3) continue;
+        const f = toPct(cols[idx("fake_news_score")], 0);
+        const b = toPct(cols[idx("bot_score")], 0);
+        const s = toPct(cols[idx("emotion_risk_score")], 0);
+        const c = idx("coordination_score") >= 0 && cols[idx("coordination_score")] !== ""
+            ? toPct(cols[idx("coordination_score")], deriveCoord(f, b, s))
+            : deriveCoord(f, b, s);
+
+        let sc = idx("threat_score") >= 0 && cols[idx("threat_score")] !== ""
+            ? toPct(cols[idx("threat_score")], computeThreat(f, b, c, s))
+            : computeThreat(f, b, c, s);
+
+        // Normalize threat score to 0-100 scale
+        const rawT = Number(cols[idx("threat_score")]);
+        if (!Number.isNaN(rawT) && rawT <= 1) sc = Number((rawT * 100).toFixed(1));
+
+        const lvl = classify4Levels(sc);
+        parsed.push({
+            post_id: cols[idx("post_id")] || `ROW_${i}`,
+            scenario_id: cols[idx("scenario_id")] || "CSV_SCENARIO",
+            scenario_name: cols[idx("scenario_name")] || cols[idx("scenario_id")] || "Uploaded CSV Scenario",
+            campaign_cluster: cols[idx("campaign_cluster")] || "-",
+            text: cols[idx("text")] || "",
+            fake: f,
+            bot: b,
+            coord: c,
+            emotion: s,
+            score: sc,
+            level: lvl,
+            status: lvl === "CRITICAL" || lvl === "HIGH" ? "Open" : "Monitoring"
+        });
+    }
+    return parsed;
+}
+
+document.getElementById("uploadCsvBtn").onclick = () => document.getElementById("csvFileInput").click();
+document.getElementById("csvFileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        const loaded = parseCsvText(ev.target.result);
+        if (loaded.length > 0) {
+            records = loaded;
+            document.getElementById("datasetStatus").textContent = `${file.name} (${records.length} rows)`;
+            renderScenarios();
+            renderPosts();
+            renderAlerts();
+            setState({
+                fake: records[0].fake,
+                bot: records[0].bot,
+                coord: records[0].coord,
+                emotion: records[0].emotion,
+                score: records[0].score,
+                scenarioId: records[0].scenario_id
+            });
+        } else {
+            alert("No valid rows found in CSV.");
+        }
+    };
+    reader.readAsText(file);
+});
+
+document.getElementById("exportBtn").onclick = () => {
+    const rows = [
+        ["post_id", "scenario_id", "fake_news_pct", "bot_pct", "coordination_pct", "emotion_pct", "threat_score", "level"],
+        [state.scenarioId, state.scenarioId, state.fake, state.bot, state.coord, state.emotion, state.score, state.level]
+    ];
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "disinforadar-demo-output.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+};
+
+document.getElementById("levelFilter").addEventListener("change", renderPosts);
+document.getElementById("searchBox").addEventListener("input", renderPosts);
+
+const pageTitles = {
+    overview: "Situation Overview",
+    content: "Dataset & Posts",
+    alerts: "Early Warning Queue"
+};
+
+function showPage(page) {
+    if (!pageTitles[page]) return;
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === page));
+    document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+    document.getElementById("pageTitle").textContent = pageTitles[page];
+}
+
+document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
+
+renderScenarios();
+renderPosts();
+renderAlerts();
+setState(state);
+</script>
+</body>
+</html>
