@@ -72,25 +72,10 @@ DisinfoRadar/
 │   └── index.html                             # Interactive Cognitive Defense & Early Warning Console
 ├── data/
 │   ├── cognitive_defense_complete_dataset.csv # 240-row multi-scenario evaluation dataset
-│   └── crisis_data.csv                        # 14-post chronological escalation dataset
-├── models/                                    # Saved classifiers / inference scripts
-└── docs/                                      # Technical report, pitch deck & demo script
 ```
 
 ---
 
-## Running the Interactive Console Locally
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/<your-username>/DisinfoRadar.git
-   cd DisinfoRadar
-   ```
-2. Open `dashboard/index.html` directly in any modern browser, or serve locally via Python:
-   ```bash
-   python -m http.server 8000
-   ```
-3. Navigate to `http://localhost:8000/dashboard/` to inspect crisis scenarios, chronological escalation states, and live weight sensitivity tuning ($\alpha, \beta, \gamma, \delta$).
 
 ---
 
