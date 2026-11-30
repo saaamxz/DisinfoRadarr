@@ -1,13 +1,48 @@
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Local observations, backups and generated outputs
+/data/
+/backups/
+/artifacts/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.sqlite-*
+*.db
+*.db-*
+*.log
+
+# Development tools and evidence retained locally
+/tests/
+/scripts/
+/submission/
+/requirements-dev.lock
+
+# Environments, packages and caches
 .venv/
+venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
 *.egg-info/
-.env
-data/
-artifacts/
-.coverage
-build/
-dist/
+.pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage*
+coverage.xml
+htmlcov/
+/build/
+/dist/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
 

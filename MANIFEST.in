@@ -1,4 +1,21 @@
 include index.html
+include run.py
 include requirements.lock
+include .env.example
+include .gitignore
+include .gitattributes
 recursive-include web *.html *.css *.js
-include examples/coordination_walkthrough.jsonl
+recursive-include examples *.json *.jsonl *.csv
+recursive-include docs *.md *.html
+recursive-include research *.md *.pdf *.docx *.csv *.ipynb
+recursive-include notebooks *.ipynb
+prune tests
+prune scripts
+prune submission
+prune data
+prune artifacts
+prune .venv
+prune build
+exclude .env
+exclude requirements-dev.lock
+global-exclude *.py[cod]
