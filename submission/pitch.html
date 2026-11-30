@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DisinfoRadar — Hackathon pitch</title>
+  <style>
+    :root{--ink:#142a3a;--muted:#4b6474;--teal:#087f83;--mint:#c9f1e6;--cream:#f5f4ee;--line:#d8e2e5;--orange:#a74e16;--navy:#102b3a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#dce4e8;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:20px;line-height:1.45}.slide{position:relative;width:1280px;height:720px;margin:28px auto;padding:48px 64px 54px;overflow:hidden;background:#fff;box-shadow:0 8px 40px #102b3a22;break-after:page;page-break-after:always}.slide:last-of-type{break-after:auto;page-break-after:auto}.dark{background:var(--navy);color:#fff}.eyebrow{margin:0 0 12px;font-size:17px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--teal)}.dark .eyebrow{color:#9ce5d5}h1,h2,h3,p{margin-top:0}h1{font-size:64px;line-height:1.07;letter-spacing:-.045em;max-width:820px;margin-bottom:22px}h2{font-size:43px;line-height:1.13;letter-spacing:-.035em;max-width:1020px;margin-bottom:20px}h3{font-size:23px;line-height:1.2;letter-spacing:-.015em;margin-bottom:12px}p{margin-bottom:16px}.lead{font-size:25px;line-height:1.4;max-width:900px;color:var(--muted)}.dark .lead{color:#d4e4eb}.muted{color:var(--muted)}.small{font-size:17px;line-height:1.45}.tiny{font-size:16px;line-height:1.4}.grid{display:grid;gap:24px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.card{padding:25px 26px;background:var(--cream);border:1px solid var(--line);border-radius:18px}.card p:last-child{margin-bottom:0}.card.white{background:#fff}.card.teal{background:#e5f5f0;border-color:#b6dcd0}.dark .card{background:#183b4b;border-color:#365868}.dark .muted{color:#c1d6df}.badge{display:inline-block;padding:6px 12px;font-size:16px;font-weight:700;border:1px solid #b4d9d1;border-radius:30px;background:#e6f6ef;color:#15675a}.badge.caution{background:#fff2df;border-color:#eed3ac;color:#854711}.dark .badge{background:#244c56;color:#c5f2e4;border-color:#3e737b}.number{display:block;font-size:46px;line-height:1.1;letter-spacing:-.04em;font-weight:750;margin:8px 0 10px;color:var(--teal)}.footer{position:absolute;bottom:20px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:16px}.dark .footer{border-color:#365666;color:#bad1dc}.footer .brand{font-weight:750;letter-spacing:.02em}.callout{border-left:4px solid var(--teal);padding:12px 18px;background:#edf6f5;font-size:20px;margin-top:24px}.dark .callout{border-color:#8edcc9;background:#1d4251;color:#edf9f5}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:30px 0}.step{border-top:3px solid var(--teal);padding-top:15px}.step b{font-size:20px;display:block;margin:8px 0}.step .index{font-size:17px;color:var(--teal);font-weight:750}.architecture{display:grid;grid-template-columns:1fr 1.3fr 1.1fr;gap:18px;margin:24px 0 18px}.architecture .card{padding:22px}.stack{display:grid;gap:11px}.pill{padding:10px 13px;background:#fff;border:1px solid var(--line);border-radius:9px;font-size:17px}.rail{display:flex;justify-content:space-between;gap:15px;padding:15px 20px;background:#edf6f5;border-radius:12px;font-size:18px;color:#185c60}.signal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.signal{padding:14px;border:1px solid var(--line);border-radius:10px;font-size:17px}.signal b{display:block;font-size:21px;margin-bottom:4px}.table{width:100%;border-collapse:collapse;font-size:19px}.table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}.table th{font-size:16px;letter-spacing:.05em;text-transform:uppercase;background:#eef4f5;color:var(--muted)}.table td:first-child{width:29%;font-weight:700}.table td:last-child{width:24%;color:var(--teal);font-size:17px}.gate{display:grid;grid-template-columns:42px 1fr;gap:17px;align-items:start;padding:17px 0;border-top:1px solid var(--line)}.gate .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dcf0e9;color:#12685a;font-size:18px;font-weight:750}.gate h3{margin-bottom:5px}.gate p{margin:0;font-size:18px}.title-row{display:flex;justify-content:space-between;align-items:center;gap:24px}.hero-mark{position:absolute;right:55px;top:130px;opacity:.9;width:330px;height:330px}.hero-copy{position:relative;z-index:1;max-width:790px}.hero-bottom{position:absolute;bottom:102px;left:64px;right:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.hero-bottom div{border-top:1px solid #496575;padding-top:18px}.hero-bottom b{display:block;font-size:22px;margin-bottom:7px}.hero-bottom p{font-size:18px;color:#c5d9e2;margin:0}.diagram{display:block;width:100%;height:auto}.demo-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:28px}.demo-map{background:#f3f8f7;border:1px solid #d3e6df;border-radius:18px;padding:16px}.quote{font-size:26px;line-height:1.4;color:#18585c;padding-left:18px;border-left:4px solid var(--teal)}.checks{list-style:none;padding:0;margin:0}.checks li{position:relative;padding:9px 0 9px 30px;font-size:19px}.checks li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}.dark .checks li:before{color:#9ce5d5}.controls{position:fixed;z-index:10;right:20px;bottom:16px;display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #78909c;border-radius:12px;background:#102b3af2;color:#fff;box-shadow:0 3px 20px #0003}.controls button,.controls a{font:600 16px/1 "Segoe UI",Arial,sans-serif;color:#fff;background:#244c5d;border:1px solid #71919f;padding:10px 14px;border-radius:6px;text-decoration:none;cursor:pointer}.controls button:hover,.controls a:hover{background:#38687a}.controls button:focus-visible,.controls a:focus-visible{outline:3px solid #baf2de;outline-offset:3px}.controls output{font-size:16px;min-width:50px;text-align:center}a{color:var(--teal)}.dark a{color:#abebdd}.screen-note{max-width:1280px;margin:16px auto 0;font-size:16px;color:#365363;padding:0 10px}.endline{font-size:30px;font-weight:700;line-height:1.3;margin:26px 0 0;letter-spacing:-.02em}
+    #slide-4 .architecture{margin-top:18px}#slide-4 .architecture .card{padding:20px}#slide-4 .stack{gap:8px}#slide-4 .pill{padding:8px 13px}#slide-4 .signal{padding:10px 14px}
+    @page{size:13.333in 7.5in;margin:0}
+    @media print{html{scroll-behavior:auto}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide{width:13.333in;height:7.5in;margin:0;box-shadow:none}.controls,.screen-note{display:none}}
+    @media screen and (max-width:1312px){body{min-width:1280px}.slide{margin:16px 0}.screen-note{margin-left:20px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <p class="screen-note">Local presentation • Use ← / → to navigate • Print / save as PDF for eight landscape slides • No external assets</p>
+
+  <section class="slide dark" id="slide-1" aria-label="Slide 1: The problem">
+    <svg class="hero-mark" viewBox="0 0 360 360" aria-hidden="true"><g fill="none" stroke="#5d9a9b" stroke-width="1"><circle cx="180" cy="180" r="145"/><circle cx="180" cy="180" r="100"/><circle cx="180" cy="180" r="55"/><path d="M180 20v320M20 180h320"/></g><path d="M180 180L280 76A145 145 0 0 1 323 199Z" fill="#69ccaf" opacity=".16"/><g stroke="#80d7bd" stroke-width="2"><path d="M105 130L227 109L252 230L105 130L144 261L252 230"/></g><g fill="#a1ebcf" stroke="#102b3a" stroke-width="5"><circle cx="105" cy="130" r="12"/><circle cx="227" cy="109" r="12"/><circle cx="252" cy="230" r="12"/><circle cx="144" cy="261" r="12"/></g></svg>
+    <div class="hero-copy">
+      <p class="eyebrow">DisinfoRadar · AI Hackathon 2026 · Track 2</p>
+      <h1>See the pattern.<br>Inspect the evidence.</h1>
+      <p class="lead">A working analyst workspace for investigating coordinated public sharing.</p>
+      <span class="badge">Local research prototype · 0.7.0</span>
+    </div>
+    <div class="hero-bottom">
+      <div><b>Fast-moving discussion</b><p>Similar posts and shared links create a growing inspection task.</p></div>
+      <div><b>Ambiguous signals</b><p>Legitimate campaigns can look coordinated too.</p></div>
+      <div><b>Accountable judgment</b><p>Analysts need source evidence, timing, and a review trail.</p></div>
+    </div>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Proposed SDG 16 alignment · 01 / 08</span></div>
+  </section>
+
+  <section class="slide" id="slide-2" aria-label="Slide 2: The product">
+    <p class="eyebrow">The product</p>
+    <h2>One investigation, from raw observations<br>to a reviewable evidence brief.</h2>
+    <p class="lead">A source record remains connected to its account, timing, relationships, and analyst decision.</p>
+    <div class="grid three" style="margin-top:28px">
+      <div class="card"><h3>Observe</h3><p>Import raw posts or monitor a public Mastodon hashtag through the server.</p><p class="small muted">Capture continues while the local server runs.</p></div>
+      <div class="card teal"><h3>Inspect</h3><p>Explore account relationships and examine what was available at a selected cutoff.</p><p class="small muted">Coordination is a review signal; intent needs judgment.</p></div>
+      <div class="card"><h3>Document</h3><p>Freeze a cited brief, optionally request AI analysis, then review, print or export.</p><p class="small muted">AI needs API setup and human review of its claims.</p></div>
+    </div>
+    <div class="callout">The default workflow works locally, including a synthetic replay when the network is unavailable.</div>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Implemented observation workflow · 02 / 08</span></div>
+  </section>
+
+  <section class="slide" id="slide-3" aria-label="Slide 3: Workflow">
+    <p class="eyebrow">The analyst workflow</p>
+    <h2>Preserve the path from a pattern<br>to the decision behind it.</h2>
+    <div class="steps">
+      <div class="step"><span class="index">01</span><b>Capture</b><p class="small">Raw posts, stable source identities, and capture timestamps.</p></div>
+      <div class="step"><span class="index">02</span><b>Find a candidate</b><p class="small">Shared links or similar text across accounts within time rules.</p></div>
+      <div class="step"><span class="index">03</span><b>Inspect the cutoff</b><p class="small">Only evidence available by that analytical moment contributes.</p></div>
+      <div class="step"><span class="index">04</span><b>Freeze the brief</b><p class="small">Citations, hashes, settings, missing signals, and alternatives.</p></div>
+      <div class="step"><span class="index">05</span><b>Review & export</b><p class="small">Human rationale persists separately from the original brief.</p></div>
+    </div>
+    <div class="grid two" style="margin-top:15px">
+      <div class="card teal"><h3>Evidence can change.</h3><p>A later observation can produce a new snapshot and a new brief.</p></div>
+      <div class="card"><h3>The earlier record stays fixed.</h3><p>A saved brief preserves its cutoff and inputs. Reviews do not rewrite it.</p></div>
+    </div>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Rule-based baseline · Optional cited AI analysis · Human review · 03 / 08</span></div>
+  </section>
+
+  <section class="slide" id="slide-4" aria-label="Slide 4: Actual architecture">
+    <p class="eyebrow">Actual architecture</p>
+    <h2>A bounded pipeline with explicit signal availability.</h2>
+    <div class="architecture">
+      <div class="card"><h3>1 · Inputs</h3><div class="stack"><div class="pill">Raw JSON / JSONL / CSV</div><div class="pill">Mastodon public hashtag</div><div class="pill">Synthetic replay, isolated</div></div><p class="tiny muted" style="margin-top:13px">Live: fetch once or enable server monitoring; partial source coverage.</p></div>
+      <div class="card teal"><h3>2 · Evidence analysis</h3><div class="stack"><div class="pill">Validated identities + timestamps</div><div class="pill">Causal URL / text / timing baseline</div><div class="pill">Cited baseline + optional AI brief</div></div><p class="tiny muted" style="margin-top:13px">FastAPI · SQLite · Bounded background jobs</p></div>
+      <div class="card"><h3>3 · Analyst workspace</h3><div class="stack"><div class="pill">Account map + evidence search</div><div class="pill">Cutoff inspection + reviews</div><div class="pill">Immutable briefs + print / export</div></div><p class="tiny muted" style="margin-top:13px">Gemini/OpenAI: English/Arabic reports and human semantic review.</p></div>
+    </div>
+    <div class="rail"><span>Provenance throughout</span><span>Record hashes · Configuration · Cutoff · Source state · Review history</span></div>
+    <div class="signal-row">
+      <div class="signal"><b>C · Coordination</b>Implemented baseline</div>
+      <div class="signal"><b>F · News model</b>Optional; default off</div>
+      <div class="signal"><b>S · Emotion model</b>Optional; default off</div>
+      <div class="signal"><b>B · Account model</b>Unsupported on live source</div>
+    </div>
+    <p class="tiny muted" style="margin-top:12px">A missing required signal leaves the full composite unavailable. Neither substitute probabilities nor silent weight changes are used.</p>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Optional text models remain unvalidated for this source · 04 / 08</span></div>
+  </section>
+
+  <section class="slide" id="slide-5" aria-label="Slide 5: Synthetic demonstration">
+    <div class="title-row"><p class="eyebrow">The repeatable demonstration</p><span class="badge caution">Synthetic · Benign organized sharing</span></div>
+    <h2>A preparedness notice is coordinated.<br>The analyst explains why.</h2>
+    <div class="demo-layout">
+      <div class="demo-map">
+        <svg class="diagram" viewBox="0 0 520 275" role="img" aria-label="Illustrative account relationship map: synthetic accounts A, B, and C share the preparedness notice; two readers remain separate. Node positions are illustrative.">
+          <g stroke="#168b80" stroke-width="3"><path d="M120 74L365 74L240 217Z" fill="#d7f2e8"/></g>
+          <g fill="#fff" stroke="#087f83" stroke-width="3"><circle cx="120" cy="74" r="31"/><circle cx="365" cy="74" r="31"/><circle cx="240" cy="217" r="31"/></g>
+          <g fill="#166165" font-size="22" font-family="Segoe UI,Arial" font-weight="700" text-anchor="middle"><text x="120" y="82">A</text><text x="365" y="82">B</text><text x="240" y="225">C</text></g>
+          <g fill="#fff" stroke="#899da7" stroke-width="2"><circle cx="62" cy="220" r="22"/><circle cx="450" cy="220" r="22"/></g>
+          <g fill="#536d78" font-size="17" font-family="Segoe UI,Arial" text-anchor="middle"><text x="62" y="226">R1</text><text x="450" y="226">R2</text><text x="241" y="122">Shared URL</text><text x="241" y="148">+ similar wording</text></g>
+        </svg>
+        <p class="small muted" style="margin:0">Eight posts · Five accounts · Three-account candidate<br>Map layout and account aliases are illustrative.</p>
+      </div>
+      <div>
+        <p class="quote">“Benign scheduled preparedness exercise.”</p>
+        <ul class="checks"><li>Inspect six posts from three linked accounts.</li><li>Move the cutoff before the third account appears.</li><li>Generate a brief; inspect citations and the report.</li><li>Save the analyst rationale; print or export.</li></ul>
+      </div>
+    </div>
+    <div class="callout">Live capture is a separate optional path. It may produce no candidate; the synthetic walkthrough is the offline fallback.</div>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Scripted workflow example, not a detection result · 05 / 08</span></div>
+  </section>
+
+  <section class="slide" id="slide-6" aria-label="Slide 6: Engineering evidence">
+    <p class="eyebrow">What the evidence supports today</p>
+    <h2>Working software. Clear evidence boundaries.</h2>
+    <table class="table">
+      <thead><tr><th>Evidence</th><th>What it establishes</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Software & browser checks</td><td>Cutoffs, citation/hash audits, immutable briefs, credential handling, monitoring and background jobs.</td><td>Verified engineering behavior</td></tr>
+        <tr><td>Public-source smoke test</td><td>The connector captured real public observations. Coverage and service availability remain partial.</td><td>Working live input path</td></tr>
+        <tr><td>Synthetic campaign replay</td><td>Accounting for budget, duplicates, misses, delayed observations, and signed warning times.</td><td>Mechanics checks only</td></tr>
+        <tr><td>Gemini / OpenAI analysis</td><td>Authenticated English/Arabic Gemini jobs passed schema/citation checks on synthetic evidence; OpenAI fixtures only.</td><td>Gemini execution verified; semantic quality unmeasured</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">Real campaign accuracy, early-warning performance, and analyst impact remain unmeasured.</div>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Traceable artifacts in the repository · 06 / 08</span></div>
+  </section>
+
+  <section class="slide" id="slide-7" aria-label="Slide 7: Research gates">
+    <p class="eyebrow">The next research gates</p>
+    <h2>Earn each claim through a scoped evaluation.</h2>
+    <div class="grid two">
+      <div>
+        <div class="gate"><span class="dot">1</span><div><h3>Real campaign benchmark</h3><p>Independent labels, provenance, organized benign and organic controls; separate campaigns and time across splits.</p></div></div>
+        <div class="gate"><span class="dot">2</span><div><h3>Detection & warning evaluation</h3><p>Freeze policy on development data; report misses, duplicates, workload, signed lead time, and ablations.</p></div></div>
+        <div class="gate"><span class="dot">3</span><div><h3>Validated signal coverage</h3><p>Rerun component pilots, audit training overlap, and develop a supported target-platform account model.</p></div></div>
+      </div>
+      <div class="card teal" style="margin-top:1px">
+        <h3>Evaluate the AI workflow</h3>
+        <p><b>AI analysis:</b> Gemini English/Arabic execution is verified. Independently compare supported claims and usefulness with the baseline.</p>
+        <p><b>Arabic F/S models:</b> local checkpoints and held-out evaluation remain open.</p>
+        <p><b>Public pilot:</b> authentication, retention/deletions, reliable collection, and recovery.</p>
+        <p class="small muted">Preview availability can change. External corroboration and autonomous agent teams remain future work.</p>
+      </div>
+    </div>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Research roadmap, not promised outcomes · 07 / 08</span></div>
+  </section>
+
+  <section class="slide dark" id="slide-8" aria-label="Slide 8: Pilot request">
+    <p class="eyebrow">The pilot request</p>
+    <h2 style="font-size:48px;max-width:950px">Help turn a traceable prototype<br>into a credible analyst evaluation.</h2>
+    <p class="lead">A scoped, supervised study with an analyst or research partner.</p>
+    <div class="grid three" style="margin-top:27px">
+      <div class="card"><h3>Define the task</h3><p>One platform, one monitoring question, documented capture limits.</p></div>
+      <div class="card"><h3>Establish the evidence</h3><p>Usable observations, campaign provenance, independent labels, and legitimate controls.</p></div>
+      <div class="card"><h3>Measure usefulness</h3><p>Detection coverage, review workload, citation correctness, and analyst assessment.</p></div>
+    </div>
+    <p class="endline">DisinfoRadar makes the evidence inspectable<br>and preserves the rationale for review.</p>
+    <p class="small muted" style="margin-top:17px">Local demo: <a href="http://127.0.0.1:8765/">127.0.0.1:8765</a> · Run guide: README.md · Detailed proposal: submission/PROPOSAL.md</p>
+    <div class="footer"><span class="brand">DisinfoRadar</span><span>Working prototype · Evidence-led research next · 08 / 08</span></div>
+  </section>
+
+  <nav class="controls" aria-label="Presentation navigation">
+    <button id="previous" type="button" aria-label="Previous slide">Previous</button>
+    <output id="counter" aria-live="polite">1 / 8</output>
+    <button id="next" type="button" aria-label="Next slide">Next</button>
+    <button id="print" type="button">Print / PDF</button>
+  </nav>
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      let current = 0;
+      function go(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides[current].scrollIntoView({block: 'start'});
+        counter.value = `${current + 1} / ${slides.length}`;
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      }
+      document.getElementById('previous').addEventListener('click', () => go(current - 1));
+      document.getElementById('next').addEventListener('click', () => go(current + 1));
+      document.getElementById('print').addEventListener('click', () => window.print());
+      document.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); go(current + 1); }
+        if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); go(current - 1); }
+        if (event.key === 'Home') { event.preventDefault(); go(0); }
+        if (event.key === 'End') { event.preventDefault(); go(slides.length - 1); }
+      });
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          current = slides.indexOf(entry.target);
+          counter.value = `${current + 1} / ${slides.length}`;
+        }
+      }, {threshold: 0.6});
+      slides.forEach(slide => observer.observe(slide));
+      const initial = /^#slide-([1-8])$/.exec(location.hash);
+      if (initial) go(Number(initial[1]) - 1);
+    })();
+  </script>
+</body>
+</html>

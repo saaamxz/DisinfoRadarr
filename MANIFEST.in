@@ -1,0 +1,4 @@
+include index.html
+include requirements.lock
+recursive-include web *.html *.css *.js
+include examples/coordination_walkthrough.jsonl

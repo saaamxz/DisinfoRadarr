@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disinforadar"
+version = "0.7.0"
+description = "Reproducible coordination monitoring and analyst review prototype"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+dev = ["ruff>=0.12,<1"]
+models = ["transformers>=4.44,<5", "torch>=2.6", "scikit-learn>=1.5", "datasets>=3,<5"]
+
+[project.scripts]
+disinforadar = "disinforadar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/disinforadar" = ["index.html"]
+"share/disinforadar/web" = ["web/research.html", "web/research.css", "web/research.js", "web/demo.js"]
+"share/disinforadar/examples" = ["examples/coordination_walkthrough.jsonl"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+

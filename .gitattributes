@@ -1,0 +1,2 @@
+# The original simulator uses CRLF; preserve it without false whitespace failures.
+index.html whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

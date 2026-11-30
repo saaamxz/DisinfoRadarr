@@ -1,0 +1,126 @@
+{
+  "application": "DisinfoRadar",
+  "version": "0.7.0",
+  "verified_at": "2026-11-30T14:26:05.365Z",
+  "client_timezone": "Africa/Cairo",
+  "status": "passed",
+  "isolation": {
+    "server_origin": "http://127.0.0.1:8766",
+    "database": "/tmp/disinforadar-ux-qa-20261130.sqlite3",
+    "environment": "Supported project environment variables cleared before server import; fixture-only Gemini credential provided; no .env loaded",
+    "provider": "Gemini/OpenAI HTTP replaced with deterministic schema-valid local fixture responses; actual job manager, validation, SQLite and reports exercised",
+    "source": "Mastodon fetch replaced with generated fixture observations; main server and user database untouched",
+    "screenshots": "Only the synthetic guided example is shown; non-demo QA fixtures archived before capture",
+    "live_provider_requests": 0,
+    "external_browser_requests": 0
+  },
+  "checks": {
+    "functional_count": 17,
+    "functional": [
+      "initial workspace has focused screen and no duplicate IDs",
+      "four navigation screens are exclusive and keyboard reachable",
+      "settings is isolated and provider switching clears typed credentials",
+      "native create dialog closes with Escape and restores trigger focus",
+      "wizard validates name, changes source, preserves name through Back and creates replay",
+      "background import, pagination, search and historical cutoff",
+      "candidate review draft survives navigation and background refresh",
+      "candidate creates frozen report and navigates to reports",
+      "report review draft survives screen changes and report reopen",
+      "Gemini background job opens Arabic AI report and citations",
+      "report review persistence, printable report and export",
+      "report deep links, reload and Back restore screen",
+      "live wizard guides data capture and next action follows result",
+      "guided example reuse, grouped demos and investigation search",
+      "390px mobile screens, settings and dialog have no document overflow",
+      "empty workspace gives clear setup and accessible settings",
+      "no JavaScript errors or external network requests"
+    ],
+    "race_and_causality_count": 5,
+    "race_and_causality": [
+      "late report response does not change screen or leave a busy report",
+      "late report response cannot replace a different investigation",
+      "late report creation preserves a newer screen choice",
+      "historical cutoff survives screen changes, deep link and reload",
+      "background polling preserves report-list and job-action keyboard focus"
+    ],
+    "layout_count": 5,
+    "layout": [
+      "Desktop overview at 1440x1000 has no document overflow",
+      "Mobile overview at 390x844 has no document overflow and exposes the next action initially",
+      "Investigation picker is collapsed on mobile",
+      "Desktop and mobile report prose renders Arabic right-to-left",
+      "Shared screenshots show synthetic evidence only"
+    ],
+    "total": 27
+  },
+  "measurements": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "document_height": 1272,
+      "document_width": 1440,
+      "horizontal_overflow": false,
+      "displayed_buttons": 19,
+      "fully_visible_buttons": 17,
+      "run_header": {
+        "top": 166.08,
+        "bottom": 218.08,
+        "height": 52
+      },
+      "next_action_title": {
+        "top": 365.89,
+        "bottom": 400.44,
+        "height": 34.55
+      },
+      "next_action_cta": {
+        "top": 454.03,
+        "bottom": 498.03,
+        "height": 44
+      },
+      "investigation_picker_open": true,
+      "arabic_report_direction": "rtl"
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document_height": 1987,
+      "document_width": 390,
+      "horizontal_overflow": false,
+      "displayed_buttons": 19,
+      "fully_visible_buttons": 12,
+      "run_header": {
+        "top": 347.28,
+        "bottom": 452.88,
+        "height": 105.59
+      },
+      "next_action_title": {
+        "top": 588.27,
+        "bottom": 617.7,
+        "height": 29.44
+      },
+      "next_action_cta": {
+        "top": 703.3,
+        "bottom": 747.3,
+        "height": 44
+      },
+      "investigation_picker_open": false,
+      "arabic_report_direction": "rtl"
+    }
+  },
+  "page_errors": [],
+  "failed_checks": [],
+  "screenshots": [
+    "artifacts/verification/ui-0.7.0/overview-desktop.png",
+    "artifacts/verification/ui-0.7.0/overview-mobile.png",
+    "artifacts/verification/ui-0.7.0/report-desktop.png",
+    "artifacts/verification/ui-0.7.0/report-mobile.png"
+  ],
+  "limitations": [
+    "Provider responses are fixture based in this UI regression run; previous live Gemini verification remains separately recorded.",
+    "Browser automation checks expected workflows and selected accessibility behavior; it does not replace usability sessions with independent users."
+  ]
+}

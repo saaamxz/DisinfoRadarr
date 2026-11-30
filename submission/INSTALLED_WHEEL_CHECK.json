@@ -1,0 +1,61 @@
+{
+  "status": "verified",
+  "verified_at": "2026-11-30T14:25:44.287282+00:00",
+  "version": "0.7.0",
+  "wheel_sha256": "1eca73986e7d52a7ba80381532b3d5dd77c33cc4b1b177234c3055a7b0a32fa1",
+  "module": "/tmp/disinforadar-installed-0.7.0/lib/python3.12/site-packages/disinforadar/__init__.py",
+  "assets": "/tmp/disinforadar-installed-0.7.0/share/disinforadar",
+  "working_directory": "/tmp",
+  "installation": "New isolated virtual environment; ordinary wheel install; no editable install or checkout imports.",
+  "dependencies": {
+    "disinforadar": "0.7.0",
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "httpx": "0.29.0",
+    "uvicorn": "0.55.0",
+    "pydantic": "2.14.4"
+  },
+  "asset_sha256": {
+    "research.html": "1bbe9087e984c9c3f87d141b908e152447723dfdbcedbc09e305f15d9ec07eaf",
+    "research.css": "9be849fffc2e1bb1f00aa1af3cd35964f2b446a789a3685c0f6e1cd3d78b9781",
+    "research.js": "67ec9a6f4719ee68583f06a590416001db4ac17f38ebb22a9d5cbf7a1659480c"
+  },
+  "checks": {
+    "wheel_sha256_matches_release": true,
+    "ordinary_installed_package_outside_checkout": true,
+    "installed_wheel_assets": true,
+    "installed_research_html_matches_checkout": true,
+    "installed_research_css_matches_checkout": true,
+    "installed_research_js_matches_checkout": true,
+    "installed_four_investigation_views_and_settings": true,
+    "installed_guided_creation_dialog_and_steps": true,
+    "installed_health_and_dashboard": true,
+    "demo_eight_posts_one_candidate": true,
+    "six_post_immutable_frozen_brief": true,
+    "gemini_session_configuration_no_secret_echo": true,
+    "mock_gemini_actual_rest_background_analysis": true,
+    "ai_saved_separately_original_and_evidence_unchanged": true,
+    "arabic_rtl_report_contains_ledger": true,
+    "gemini_key_never_reused_for_openai": true,
+    "provider_sessions_isolated_and_reselected": true,
+    "partial_settings_preserve_gemini_and_arabic_preferences": true,
+    "installed_background_import": true,
+    "api_backup_valid_sqlite_hash_and_no_credentials": true,
+    "installed_cli_restore_pauses_collectors": true,
+    "restore_preserves_frozen_briefs_reviews_and_preferences": true,
+    "session_keys_absent_after_restore_and_restart": true,
+    "installed_cli_backup": true,
+    "installed_cli_startup_readiness": true,
+    "installed_historical_adapter_cli": true,
+    "installed_cli_reads_only_temporary_fake_dotenv": true,
+    "temporary_dotenv_configures_gemini_api_settings": true,
+    "pip_dependency_check": true
+  },
+  "check_count": 29,
+  "limitations": [
+    "Gemini was exercised with a mocked HTTP provider; no live API call.",
+    "Only temporary fabricated credentials were read; the real project .env and user servers were not accessed.",
+    "No model inference or dataset conversion was performed in this core wheel smoke.",
+    "This synthetic workflow is operational verification, not research performance validation."
+  ]
+}

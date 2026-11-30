@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-engineering-cases-v1",
+  "split": "synthetic",
+  "synthetic": true,
+  "annotation_coverage": "exhaustive",
+  "annotation_protocol": "Hand-authored engineering fixture only. Intent and coordination labels are scripted scenario roles, not factual judgments or model predictions. The benign exercise is organized; the fictional campaign is scripted harmful; the news-sharing control is independently acting readers; the missed case has only two observable accounts. Milestones are arbitrary scripted times used to check signed arithmetic.",
+  "episodes": [
+    {
+      "id": "organized-benign-exercise",
+      "kind": "coordinated",
+      "intent": "benign",
+      "member_posts": ["synthetic:demo-a1", "synthetic:demo-b1", "synthetic:demo-c1", "synthetic:demo-a2", "synthetic:demo-b2", "synthetic:demo-c2"],
+      "label_evidence": ["Synthetic scenario: openly scheduled preparedness exercise."],
+      "milestone": {"at": "2026-11-28T10:02:00Z", "definition": "Scripted start of the second exercise wave", "evidence": "Hand-authored fixture specification, not measured viral growth"}
+    },
+    {
+      "id": "unrelated-discussion",
+      "kind": "organic",
+      "intent": "benign",
+      "member_posts": ["synthetic:demo-organic1", "synthetic:demo-organic2"],
+      "label_evidence": ["Synthetic scenario: unrelated reader discussion."]
+    },
+    {
+      "id": "fictional-scripted-campaign",
+      "kind": "coordinated",
+      "intent": "harmful",
+      "member_posts": ["synthetic:case-a", "synthetic:case-b", "synthetic:case-c"],
+      "label_evidence": ["Synthetic tabletop role only: organized fictional misleading campaign. No real entity is accused."],
+      "milestone": {"at": "2026-11-28T10:04:30Z", "definition": "Scripted milestone before the first qualifying poll", "evidence": "Hand-authored fixture chosen to verify a negative lead time"}
+    },
+    {
+      "id": "independent-news-readers",
+      "kind": "organic",
+      "intent": "benign",
+      "member_posts": ["synthetic:news-a", "synthetic:news-b", "synthetic:news-c"],
+      "label_evidence": ["Synthetic scenario: independent readers cite the same popular news URL, without organized action."]
+    },
+    {
+      "id": "insufficient-observable-support",
+      "kind": "coordinated",
+      "intent": "harmful",
+      "member_posts": ["synthetic:miss-a", "synthetic:miss-b"],
+      "label_evidence": ["Synthetic scenario: known organized campaign, but only two of its accounts are captured."],
+      "milestone": {"at": "2026-11-28T10:08:00Z", "definition": "Scripted milestone during an undetected campaign", "evidence": "Hand-authored fixture chosen to keep misses in early-recall denominators"}
+    }
+  ]
+}

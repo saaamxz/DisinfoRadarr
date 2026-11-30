@@ -1,0 +1,10 @@
+{
+  "version": "engineering-example-v1-not-calibrated",
+  "coordination_threshold": 0.6,
+  "cadence_seconds": 30,
+  "alerts_per_utc_day": 20,
+  "episode_account_jaccard": 0.5,
+  "minimum_anchor_retention": 0.5,
+  "minimum_matching_accounts": 3,
+  "matching_account_purity": 0.6
+}
